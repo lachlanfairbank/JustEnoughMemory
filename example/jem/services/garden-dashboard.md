@@ -14,7 +14,12 @@ Shows the latest soil moisture readings. The Docker Compose deployment is on `po
 
 **2026-09-11 — Access after the move:** The dashboard showed current readings on a phone over home Wi-Fi while `workbench` was asleep. Mobile-data access is unverified; the check used home Wi-Fi only. Automatic recovery after a host reboot is also unverified; the host was not rebooted during the check. See the reboot check in [`attention.md`](../attention.md#dashboard-after-reboot).
 
-If the dashboard is unreachable when the laptop sleeps, see [`2026-09-11-dashboard-unreachable-during-laptop-sleep.md`](../incidents/2026-09-11-dashboard-unreachable-during-laptop-sleep.md).
+### When to retry a dashboard restart
+
+- **Host asleep.** If the dashboard runs on a sleeping `workbench`, do not retry a remote restart. The earlier restart attempt could not reach the host. Wake the host and check access first.
+- **Host reachable.** If the dashboard fails after the move and `potting-shed` is reachable, the earlier failure does not rule out a restart. Check the container first. A restart is reasonable if the container is running but fails its local health check. Verify access after the restart.
+
+See the [11 September incident](../incidents/2026-09-11-dashboard-unreachable-during-laptop-sleep.md) for the earlier attempt and what restored access. The second case is a troubleshooting example, not a recorded outage.
 
 ## Refresh interval
 

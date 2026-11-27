@@ -30,6 +30,8 @@ verified_from: [laptop]
 
 Record the date, source and result of each important check next to the claim it supports. A note-wide verification date does not verify every claim. In decisions and incidents, record or link to the evidence needed to understand the choice or reproduce the diagnosis.
 
+Keep reusable lessons separate from dated observations. Keep or link the smallest non-secret record needed to check a lesson: the conditions, what was tried, and the observed result. If new evidence overturns a lesson, mark it superseded and link the replacement guidance. Keep the original observation intact.
+
 ## Record changes, open checks and failed fixes
 
 - **Ledger:** In one or two sentences, record what changed, what it affected and what the checks showed. For an upgrade, name the deployed version and the result of the check. Say what remains unverified and why. Record the old and new values when the difference matters for troubleshooting, rollback or handover. Include the execution host only if it helps with one of those. Link to the detail and leave routine steps and failed attempts out of the ledger.
