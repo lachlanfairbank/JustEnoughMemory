@@ -1,0 +1,18 @@
+---
+name: jem-maintenance
+description: Review Just Enough Memory (JEM) notes against current evidence and correct confirmed drift.
+disable-model-invocation: true
+---
+
+# Review JEM notes
+
+Change only JEM documentation. Follow the target index’s evidence and upkeep rules, including its linked writing guide if present. Use read-only checks against the setup it describes.
+
+1. **Scope.** Read the index the user names. Otherwise, follow the JEM pointer in the workspace instructions. If there is no pointer, look for `jem/index.md` in the workspace root. If the index is missing or ambiguous, ask which one to review. For a targeted review, list the affected owner notes and the notes that link to them. For a full review, also list unlinked current-state notes. If the matching checkout or deployment is unavailable, report the gap and use only evidence from the intended setup.
+2. **Verify.** Check each current claim in scope against its source, including documented paths, headings, names and commands. Use configuration for intended state and runtime evidence for observed state. Put the date, source and result next to the claim the check supports. If configuration and runtime disagree, investigate and record both. Add an open check if the discrepancy needs follow-up. For an unresolved or unverified claim, record what is missing, why, and what would settle it. Leave the previous verification date intact. Use non-secret sources and skip credential stores and other locations the owner marks off-limits.
+3. **Correct.** Update the note that owns each confirmed correction and cite its source. When evidence or a decision changes, check notes that link to it or use the old value, assumption or command. Search for the old value or name as well as links. Recheck only claims that depend on what changed, even when their links still resolve. A changed source is a reason to recheck, not proof of drift. Correct confirmed errors and mark affected claims unverified if you cannot check them. For a rename, move or retirement, find the current target and search for old names, paths and aliases. Update affected routes and references. If retirement or a replacement cannot be confirmed, leave a follow-up. Follow the applicable upkeep rules for open checks, retirements and ledger entries. Preserve dated history.
+4. **Prune.** In the reviewed notes, ask whether losing a detail would change a future action, diagnosis or handover. Keep it if it would, or if its value is unclear.
+   - **Ledger:** Merge entries only when they record the same event and outcome. Preserve distinct dates, previous states, reasons, verification results and unresolved checks. Keep separate entries for separate changes, even if they look similar.
+   - **Current notes:** Keep each fact in the note that owns it. Replace useful copies with links. Remove obsolete instructions and routine details that no longer help someone act or verify a claim. Keep failed fixes that would stop someone repeating the same attempt.
+   - **Decisions and incidents:** Keep records that explain a current constraint, a change someone might reverse or a problem that could recur. Mark superseded decisions and link to their replacements if known.
+5. **Finish.** Check links to sections you merged, moved or removed. Update them as needed and confirm each changed link resolves to its intended file and heading. Search again for each replaced name or path; remaining references must be historical or explicitly unresolved. For a retirement or replacement, confirm that the index leads to any replacement, remaining checks and their verification source. Report the scope, corrections and what remains unverified.
