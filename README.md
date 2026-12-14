@@ -55,6 +55,10 @@ To choose a host for another service, the agent reads [`principles.md`](example/
 
 If the agent confirms that a note is out of date, it corrects the note, even during a lookup. After a substantive change, it updates the current-state note and adds a dated ledger entry. The entry says what the agent checked and what remains unverified. The agent keeps no record of a lookup that finds nothing new.
 
+For an optional read-only structural check, run `uv run --script skills/jem-maintenance/scripts/jem-check.py example/jem` from this repository. Replace `example/jem` with your notes directory. The first run may download Python dependencies. Alternatively, install PyYAML and markdown-it-py in a Python 3.10+ environment and run the script with Python.
+
+The checker reads UTF-8 Markdown and checks YAML frontmatter syntax, relative Markdown links, GitHub-style heading anchors, [typed relationships](jem/writing.md#record-relationships) and routes from `index.md`. It skips hidden files, external destinations and links outside the notes directory. It does not validate wikilinks, live state or completeness. Exit codes: 0 for no errors, 1 for findings, 2 for invalid arguments or entry paths. Unreachable notes are warnings. Use `--index NAME.md` for a different entry note, `--search-dir DIR` for folders found by search like `ledger`, or `--skip-links NOTE.md` to preserve outgoing links in an archived snapshot. Paths are relative to the notes directory.
+
 99% of the time the agent will keep things up date, but some drift is bound to happen. Personally, I've never had it cause an issue, but just in case I've included a [maintenance skill](skills/jem-maintenance/SKILL.md) to make sure everything is current, and to condense/prune where appropriate.
 
 ## Note from the author

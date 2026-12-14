@@ -14,6 +14,29 @@
 
 Before creating a note, search existing notes and dated history for an owner. Give each detailed fact one home and link to it elsewhere. Add or update a route in [index.md](index.md) if a fresh reader would otherwise miss an owning note. Use paths relative to the index for its routes. Link incidents from the notes where readers would look for the symptoms. Keep project internals in the project's own docs and link to them when relevant.
 
+## Record relationships
+
+Record a relationship only if it changes a diagnosis, impact assessment, migration or operational decision. Use one labelled Markdown link per line, directly below the note title for a single entity or below the entity's unique heading in a shared note.
+
+```markdown
+- Runs on: [Mini PC](../domains/hosts.md#mini-pc)
+- Governed by: [Local access](../decisions/0001-local-only.md)
+```
+
+| Exact label | Target |
+| --- | --- |
+| `Runs on:` | Host or execution environment |
+| `Depends on:` | Component required for normal operation |
+| `Routes through:` | Traffic intermediary |
+| `Stores on:` | Persistent storage |
+| `Governed by:` | Decision or principle that constrains the source |
+
+Use the most specific label. Use the same name and relative Markdown path for a target from the same location. Link to the file for a single entity or its stable heading anchor in a shared note. Use `#heading` within a note. Keep supporting evidence beside the list under the evidence rules below.
+
+Record each relationship once, from the component that relies on the target. Keep ordinary references as ordinary links. Do not add reverse links, entity IDs or relationship YAML. Avoid repeating unambiguous metadata. Affected hosts alone do not establish where a service runs.
+
+Remove obsolete links. When a dependency changes, check notes that rely on it, including indirect dependants where the change could spread.
+
 ## Record evidence
 
 Use a small YAML block at the top of service and domain notes. List affected hosts under `applies_to` and non-secret verification sources under `authority`. Include `verified_from` when the evidence came from a different host or several hosts. Omit fields you cannot fill in.
