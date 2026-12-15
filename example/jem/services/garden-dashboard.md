@@ -8,9 +8,10 @@ verified_from: [potting-shed, workbench]
 
 # Garden dashboard
 
+- Runs on: [Potting-shed](../domains/hosts.md#potting-shed)
 - Governed by: [Home network only](../decisions/0001-local-only.md)
 
-Shows the latest soil moisture readings. The Docker Compose deployment is on `potting-shed` (see [`hosts.md`](../domains/hosts.md)).
+Shows the latest soil moisture readings. The Docker Compose deployment is on `potting-shed`.
 
 ## Access and recovery
 

@@ -14,6 +14,14 @@
 
 Before creating a note, search existing notes and dated history for an owner. Give each detailed fact one home and link to it elsewhere. Add or update a route in [index.md](index.md) if a fresh reader would otherwise miss an owning note. Use paths relative to the index for its routes. Link incidents from the notes where readers would look for the symptoms. Keep project internals in the project's own docs and link to them when relevant.
 
+## Decide what belongs in the ledger
+
+A change is substantive if a future operator needs it to run, diagnose, recover, migrate or retire part of the setup. Consider deployments, access, storage, dependencies, recovery policy, persistent resources and changes to established procedures. Keep cosmetic work, routine checks and development progress in the project. Record undeployed work only if it changes what the next operator must do.
+
+A reusable finding belongs in its owning note, even if nothing changed. Add a ledger entry only for a substantive change or a meaningful verification that closes an open check. Do not log the review itself, routine note maintenance or a second entry for a check already covered by the change.
+
+If a temporary resource or exception survives the session, record its purpose, responsible person or service and removal condition in the owning note. Track removal or reassessment in `attention.md`. If intent is unknown, record what needs confirming rather than inventing an expiry.
+
 ## Record relationships
 
 Record a relationship only if it changes a diagnosis, impact assessment, migration or operational decision. Use one labelled Markdown link per line, directly below the note title for a single entity or below the entity's unique heading in a shared note.
@@ -55,11 +63,23 @@ Record the date, source and result of each important check next to the claim it 
 
 Keep reusable lessons separate from dated observations. Keep or link the smallest non-secret record needed to check a lesson: the conditions, what was tried, and the observed result. If new evidence overturns a lesson, mark it superseded and link the replacement guidance. Keep the original observation intact.
 
+## Capture reusable knowledge
+
+After an investigation, diagnosis or change, record a finding in its owning note if it would change a future action, diagnosis, decision or verification step. Include the conditions and evidence that make it useful. Skip session summaries, routine steps and facts readily available at the source.
+
+## Check for contradictions
+
+When a fact changes, check notes that link to its owner or rely on the old value, name or assumption. Search for the old wording as well as links. Correct only claims the evidence invalidates. If you cannot verify an affected claim, mark it unverified and record an open check if follow-up is needed. Preserve dated observations. Replace obsolete operational guidance and mark superseded conclusions beside the old evidence with a link or reference to the resolution.
+
 ## Record changes, open checks and failed fixes
 
 - **Ledger:** In one or two sentences, record what changed, what it affected and what the checks showed. For an upgrade, name the deployed version and the result of the check. Say what remains unverified and why. Record the old and new values when the difference matters for troubleshooting, rollback or handover. Include the execution host only if it helps with one of those. Link to the detail and leave routine steps and failed attempts out of the ledger.
-- **Open checks:** Create `attention.md` when there is something to follow up. Record the next action, who or what can verify it, and when to check if known. Link to the detailed evidence. Close resolved checks and record their outcomes in the ledger.
+- **Open checks:** Create `attention.md` when there is something to follow up. Record the next action, who or what can verify it, and when to check if known. Link to the detailed evidence and state what will close the check. Remove resolved checks and apply the ledger rule above.
 - **Pitfalls and failed fixes:** In the relevant service or domain note, say when a recurring pitfall applies and what to do instead. If someone is likely to retry a failed fix, record what was tried, the result that ruled it out for that symptom, and what change in conditions would justify a retry, if any. Link to an incident if the diagnosis needs more detail. Create a decision or incident only if its reasoning or diagnosis will help with future work.
+
+## Review coverage
+
+For a full review, compare a bounded inventory of configured services, running and stopped workloads, persistent resources and exceptions with the routes, owning notes and ledger. Check both directions. Investigate gaps that affect operation, access, storage, recovery or retirement. Check indirect dependencies and missing relationships by meaning. A clean structural check cannot find omitted links. Record material gaps or unresolved intent, not a container catalogue. Never infer a change date or purpose from inventory alone.
 
 ## Retire or replace a service
 
